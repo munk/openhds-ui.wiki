@@ -1,1 +1,20 @@
-Welcome to the openhds-ui wiki!
+## Required software
+
+You'll need a working Docker installation, version 1.12 or above and a complete installation of OpenHDS Rest <https://github.com/benjamin-heasly/openhds-rest>.
+
+## Configure the application
+
+Edit app/config.json <https://github.com/munk/openhds-ui/blob/master/app/config.json>, changing the `openhdsRest` value to the url for your OpenHDS Rest installation.
+
+## Build the container
+
+From the root of the repository, run the following command to build an image named `ohdsui`
+
+    docker build -t ohdsui .
+
+## Run the application
+
+This command will run the application on port 8081.
+
+    docker run -p 8081:3000 -it ohdsui
+
