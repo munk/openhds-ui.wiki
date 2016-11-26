@@ -1,10 +1,10 @@
 ## Required software
 
-You'll need a working Docker installation, version 1.12 or above and a complete installation of OpenHDS Rest <https://github.com/benjamin-heasly/openhds-rest>.
+You'll need [docker](https://docs.docker.com/) version 1.12 or above, [npm](https://docs.npmjs.com/) version 3 or above, [node](https://nodejs.org/en/docs/) version 6 or above, and a complete installation of [OpenHDS Rest] (https://github.com/benjamin-heasly/openhds-rest).
 
 ## Configure the application
 
-Edit app/config.json <https://github.com/munk/openhds-ui/blob/master/app/config.json>, changing the `openhdsRest` value to the url for your OpenHDS Rest installation.
+Edit [app/config.json](https://github.com/munk/openhds-ui/blob/master/app/config.json), changing the `openhdsRest` value to the url for your OpenHDS Rest installation.
 
 ## Install node modules
 
