@@ -16,4 +16,4 @@ This command will run the application on port 8081.
 
     docker run -p 8081:3000 -it ohdsui
 
-When you start it, the output may say `OpenHDS UI listening on port 3000!`. This is the port used inside the docker container. The above command maps that to 8081 on the host machine.
+When you start it, the output may say `OpenHDS UI listening on port 3000!`. This is the port used inside the docker container. The above command maps that to 8081 on the host machine. The output can be changed by editing [server.js](https://github.com/munk/openhds-ui/blob/master/server.js#L7).
