@@ -2,21 +2,13 @@
 
 You'll need [docker](https://docs.docker.com/) version 1.12 or above and a complete installation of [OpenHDS Rest] (https://github.com/benjamin-heasly/openhds-rest).
 
-## Configure the application
-
-Edit [app/config.json](https://github.com/munk/openhds-ui/blob/master/app/config.json), changing the `openhdsRest` value to the url for your OpenHDS Rest installation.
-
-## Clean dependencies
-
-If you do not have a clean checkout of the repository, you'll need to clean the directory first by removing node_modules.
-
-    rm -rf node_modules app/node_modules
-
 ## Build the container
 
-From the root of the repository, run the following command to build an image named `ohdsui`
+For convenience, a script to build the container is provided. It cleans the project directory to ensure the container is built correctly, so you may have to run `npm install` after to run a local development instance.
 
-    docker build -t ohdsui .
+    ./deploy.sh
+
+This script will prompt you for the url to your OpenHDS Rest instance. It should be complete with the protocol and port like `http://bhd.rcg.usm.maine.edu:8080`
 
 ## Run the application
 
