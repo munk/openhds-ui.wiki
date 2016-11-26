@@ -6,6 +6,12 @@ You'll need a working Docker installation, version 1.12 or above and a complete 
 
 Edit app/config.json <https://github.com/munk/openhds-ui/blob/master/app/config.json>, changing the `openhdsRest` value to the url for your OpenHDS Rest installation.
 
+## Install node modules
+
+The application has several dependencies that need to be installed before building the container. Run the following command inside the `app` directory.
+
+    npm install
+
 ## Build the container
 
 From the root of the repository, run the following command to build an image named `ohdsui`
