@@ -62,4 +62,6 @@ Unit tests are located under `/test`. In general, they are driven from the contr
 
 Acceptance tests are located under `/e2e-tests`. They use `protractor` and `requests`.
 
-# Known bugs
+# Reporting Bugs
+
+To report a bug or feature request, add a new issue on the github issue tracker.
