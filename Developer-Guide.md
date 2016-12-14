@@ -22,19 +22,33 @@ The configuration for this is an inline script in `index.html`.
 
 ### core
 
+This module is the home of several common views. Currently, this consists of the nav bar and some debugging partials. If there are other common parts of the application that do not belong to specific domain entities, they should be placed here.
+
 ### auth
+
+This module is responsible for authenticating against openhds-rest. Hopefully you will not have to modify this.
 
 ### baseline
 
+This module contains the controller logic for the baseline visit, as well as the associated views. It has dependencies on the domain module.
+
 ### update
+
+This module contains the controller logic for the update round, as well as the associated views. It has dependencies on the domain module.
 
 ### audit
 
+This module contains the controller logic for auditing and updating existing entities, as well as the associated views. It has dependencies on the domain module. This is only visible to users with the Data Manager role.
+
 ### domain
+
+This module contains domain specific services and the views specific to them. Each service is responsible for making http calls to openhds-rest. Common http operations are under the entity submodule. 
+
+Services are responsible for providing request and response object constructors for EntityService. Entity service will use this to correctly serialize a request and response to and from the backend as appropriate.
 
 # Making a change
 
-### Adding a new javascript file
+The most common change will be updating a view or adding a new service call to openhds-rest.
 
 Don't forget to include it in app/index.html!
 
