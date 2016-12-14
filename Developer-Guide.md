@@ -115,6 +115,8 @@ Unit tests are located under `/test`. In general, they are driven from the contr
 
 Acceptance tests are located under `/e2e-tests`. They use `protractor` and `requests`.
 
+Specific instructions are included in the [README](https://github.com/munk/openhds-ui/blob/master/README.md)
+
 # Reporting Bugs
 
 To report a bug or feature request, add a new issue on the github issue tracker.
