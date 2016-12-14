@@ -1,3 +1,11 @@
+# Assumptions
+
+This document assumes you are familiar with Angular 1.x development and the OpenHDS domain.
+
+For an overview of angular concepts, see the [Angular tutorial](https://docs.angularjs.org/tutorial)
+
+For an overview of openhds concepts, see [the OpenHDS Overview](https://github.com/benjamin-heasly/openhds-rest/blob/master/src/main/resources/documentation/the-openhds-overview.md)
+
 # Architecture Overview
 
 The entry point for the OpenHDS-UI application is app/index.js. This defines the routes and other configuration. In particular, it handles the CORS configuration that allows us to talk to OpenHDS-REST without an intermediate backend controller.
@@ -48,9 +56,25 @@ Services are responsible for providing request and response object constructors 
 
 # Making a change
 
-The most common change will be updating a view or adding a new service call to openhds-rest.
+The most common change will be updating a view or adding a new service call to openhds-rest. 
+
+Suppose for example, you wanted to allow multiple pregnancy results to be associated with a single pregnancy outcome and have a data entry worker be able to add those in a single step.
 
 ### Updating a view
+
+For this example, you will want to modify [pregnancyOutcomeCreateModal.html](https://github.com/munk/openhds-ui/blob/master/app/domain/pregnancyOutcome/partials/pregnancyOutcomeCreateModal.html#L18)
+
+The existing markup might look something like: 
+
+    <selectbox i18next="[html]labels.resultType" id="resultType" ng-model="model.currentPregnancyResult.type">
+        <option ng-if="code.codeGroup === 'pregnancyResultType'" ng-repeat="code in model.codes" value = "{{code.codeValue}}">
+            {{code.codeName}}
+        </option>
+    </selectbox>
+
+One possible solution would be to add a checkbox with the label `more results` near this that has some ng-model representation in the controller.
+
+The submit button with this modal calls `model.submitPregnancyOutcome`.
 
 ### Updating a service
 
