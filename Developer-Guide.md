@@ -50,7 +50,11 @@ Services are responsible for providing request and response object constructors 
 
 The most common change will be updating a view or adding a new service call to openhds-rest.
 
-Don't forget to include it in app/index.html!
+### Updating a view
+
+### Updating a service
+
+Don't forget to include any new javascript files in app/index.html!
 
 # Testing
 
