@@ -74,9 +74,38 @@ The existing markup might look something like:
 
 One possible solution would be to add a checkbox with the label `more results` near this that has some ng-model representation in the controller.
 
-The submit button with this modal calls `model.submitPregnancyOutcome`.
+The submit button with this modal calls [model.submitPregnancyOutcome](https://github.com/munk/openhds-ui/blob/master/app/update/controller/update.js#L265), so this will probably need to be modified.
+
+In the controller, rather than making the (current entities)[https://github.com/munk/openhds-ui/blob/master/app/update/controller/update.js#L294] null, you would want to determine if the checkbox has been ticked and update the behavior appropriately. 
 
 ### Updating a service
+
+Suppose with the example above, rather than submitting each Pregnancy Result at the time of it's creation, you wanted to batch the submission, but did not have a bulk endpoint on the backend yet. 
+
+You could add a submitBulk method to the [PregnancyResult service](https://github.com/munk/openhds-ui/blob/master/app/domain/pregnancyResult/service.js).
+
+Currently, there is a submit method that looks like this:
+
+    service.submit = function(fieldWorker, collectionDate, visit, outcome, child, event) {
+        var model = {
+            fieldWorker: fieldWorker,
+            collectionDate: collectionDate,
+            visit: visit,
+            pregnancyOutcome: outcome,
+            child: child,
+            event: event
+        };
+        return EntityService.submit(urlBase, Request, model);
+    };
+
+Creating a new submitBulk method in that service might involve adding new code like this:
+
+    // note plural events! 
+    service.submitBulk = function(fieldWorker, collectionDate, visit, outcome, child, events) {
+        return events.map(function(event) {
+            service.submit(fieldWorker, collectionDate, visit, outcome, child, event);
+        });
+    }
 
 Don't forget to include any new javascript files in app/index.html!
 
