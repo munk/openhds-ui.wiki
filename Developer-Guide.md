@@ -19,14 +19,14 @@ The entry point for the OpenHDS-UI application is app/index.js. This defines the
 ### Layout of important modules
 
 - baseline
-  - controller/baseline.js # This file controls the logic for the baseline
+  - **controller/baseline.js**  _This file controls the logic for the baseline_
   - view
-    - baseline.html # Top level baseline view. It includes the other baseline views
-    - baselineInit.html # Baseline initialization step - fieldworker and region selection.
-    - individualBaseline.html # Baseline Individual tab - modal buttons for select/create individual and a list of recently added individuals.
-    - locationBaseline.html  # Baseline Location tab - modal buttons for select/create location and a list of recently added locations.
-    - relationshipBaseline.html # Baseline Relationship tab - modal buttons for select/create relationship and a list of recently added relationships.
-    - socialGroupBaseline.html # Baseline Social Group tab - modal buttons for select/create social group and a list of recently added social groups.
+    - **baseline.html**  _Top level baseline view. It includes the other baseline views_
+    - **baselineInit.html**  _Baseline initialization step - fieldworker and region selection.
+    - **individualBaseline.html**  _Baseline Individual tab - modal buttons for select/create individual and a list of recently added individuals._
+    - **locationBaseline.html**  _Baseline Location tab - modal buttons for select/create location and a list of recently added locations._
+    - **relationshipBaseline.html**  _Baseline Relationship tab - modal buttons for select/create relationship and a list of recently added relationships._
+    - **socialGroupBaseline.html**  _Baseline Social Group tab - modal buttons for select/create social group and a list of recently added social groups._
 - update
 - audit
 - domain
