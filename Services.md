@@ -64,9 +64,9 @@ Each domain service contains a Request function that changes the entity into the
 
 Which is then used by a separate function to send the request
 
-    service.submit = function (urlBase, requestClass, model) {
+    service.submit = function (urlBase, **requestClass**, model) {
         var url = $rootScope.restApiUrl + urlBase;
-        var request = requestClass(model);
+        var request = **requestClass**(model);
         return $http.post(url, request, service.getHeaders());
     };
 
