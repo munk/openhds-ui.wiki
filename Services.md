@@ -3,10 +3,14 @@ There are two types of services
 #### Domain specific services
 
 - domain/
-  - location/
+  - visit/
     - service.js
 
-A service that is specific to a particular entity type (e.g. getVisitByExtId)
+A service that is specific to a particular entity type. Often times these functions act to specify the domain before passing it along the entity service
+
+    service.getVisitByExtId = function(extId) {
+        return EntityService.getByExtId(urlBase, Response, extId);
+    };
 
 #### Universal services
 
@@ -14,7 +18,7 @@ A service that is specific to a particular entity type (e.g. getVisitByExtId)
   - entity/
     - service.js
 
-A service that applies to all entity types. Typically the entity type is specified by passing the url as a parameter
+A service that applies to all entity types. Typically the entity type is specified by a urlBase parameter
 
     service.getExtId = function(urlBase, type, data) {
         var config = service.getHeaders();
