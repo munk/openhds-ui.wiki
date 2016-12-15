@@ -10,6 +10,8 @@ For an overview of openhds concepts, see [the OpenHDS Overview](https://github.c
 
 The entry point for the OpenHDS-UI application is app/index.js. This defines the routes and other configuration. In particular, it handles the CORS configuration that allows us to talk to OpenHDS-REST without an intermediate backend controller.
 
+### Layout of important files
+
 ### components.js
 
 This application reuses a few input components throughout the various forms it uses. In order to simplify the development of views, these were moved to custom directives that handle common patterns.  
@@ -108,6 +110,8 @@ Creating a new submitBulk method in that service might involve adding new code l
     }
 
 Don't forget to include any new javascript files in app/index.html!
+
+### Updating validation rules
 
 # Testing
 
