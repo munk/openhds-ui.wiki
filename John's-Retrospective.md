@@ -8,7 +8,7 @@ events.
 
 In order to solve these problems, we introduced additional
 functionality to both the front and backends. While working on
-the frontend code was relatively straightfoward, the backend
+the frontend code was relatively straightforward, the backend
 architecture was not designed with the use cases we had in
 mind. As a result, I believe we negatively impacted the purity of
 the RESTful-ness of the server, which now has several use case
