@@ -100,11 +100,11 @@ Typically the Response function is passed a parameter into a mapping function
         });
      };
 
-# Request Patterns 
+## Request Patterns 
 
 The functionality of the front end requires variation in request types
 
-## Basic Endpoint
+### Basic Endpoint
 
 Only the url is required
 
@@ -113,7 +113,7 @@ Only the url is required
         return $http.get(url, headers);
     };
 
-## Get By Identifier 
+### Get By Identifier 
 
 Send parameter as part of url to get a specific entity or list of entities 
 
