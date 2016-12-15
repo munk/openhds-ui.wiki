@@ -14,6 +14,8 @@ For an overview of openhds concepts, see [the OpenHDS Overview](https://github.c
 
 # Architecture Overview
 
+![](https://github.com/munk/openhds-ui/blob/master/doc/architecture_diagram.png)
+
 The entry point for the OpenHDS-UI application is app/index.js. This defines the routes and other configuration. In particular, it handles the CORS configuration that allows us to talk to OpenHDS-REST without an intermediate backend controller.
 
 ### Layout of important modules
