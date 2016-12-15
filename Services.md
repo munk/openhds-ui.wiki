@@ -1,3 +1,5 @@
+## Types
+
 There are two types of services
 
 #### Domain specific services
