@@ -16,10 +16,10 @@ A service that is specific to a particular entity type (e.g. getVisitByExtId)
 
 A service that applies to all entity types. Typically the entity type is specified by passing the url as a parameter
 
-` 
-service.getExtId = function(urlBase, type, data) {
-        var config = service.getHeaders();
-        data.type = type;
-        return $http.post($rootScope.restApiUrl + urlBase + "/generateExtId", data, config);
-    };
-`
+
+`service.getExtId = function(urlBase, type, data) {`
+        `var config = service.getHeaders();`
+        `data.type = type;`
+        `return $http.post($rootScope.restApiUrl + urlBase + "/generateExtId", data, config);`
+    `};`
+
