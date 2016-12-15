@@ -1,8 +1,8 @@
-## Types
+# Types
 
 There are two types of services
 
-#### Domain specific services
+## Domain specific services
 
 - domain/
   - visit/
@@ -25,7 +25,7 @@ Or serve to specify the domain before passing the request along to an entity ser
          return EntityService.getByExtId(urlBase, Response, extId);
      };
 
-#### Universal services
+## Universal services
 
 - domain/
   - entity/
