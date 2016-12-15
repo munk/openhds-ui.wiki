@@ -1,12 +1,12 @@
 There are two types of services
 
-### Domain specific services
+#### Domain specific services
 
 - domain/
   - location/
     - service.js
 
-### Universal services
+#### Universal services
 
 - domain/
   - entity/
