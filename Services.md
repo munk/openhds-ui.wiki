@@ -38,3 +38,27 @@ A service that applies to all entity types. Typically the entity type is specifi
         data.type = type;
         return $http.post($rootScope.restApiUrl + urlBase + "/generateExtId", data, config);
     };
+
+
+
+# Formatting 
+
+Often times we need to manipulate the format of data to properly communicate with the back end 
+
+## Sending data 
+
+Each domain service contains a Request function that changes the entity into the format the back end expects
+
+    // visit/service.js
+    function Request(model) {
+        return {
+            collectedByUuid: model.fieldWorker.uuid,
+            locationUuid: model.location.uuid,
+            visit: {
+                extId: model.entity.extId,
+                visitDate: model.collectionDate,
+                collectionDateTime: model.collectionDate
+            }
+        };
+    }
+
