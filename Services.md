@@ -45,7 +45,7 @@ A service that applies to all entity types. Typically the entity type is specifi
 
 Often times we need to manipulate the format of data to properly communicate with the back end 
 
-## Sending data 
+### Sending data 
 
 Each domain service contains a Request function that changes the entity into the format the back end expects
 
@@ -70,7 +70,7 @@ Which is then used by a separate function to send the request
         return $http.post(url, request, service.getHeaders());
     };
 
-## Receiving data 
+### Receiving data 
 
 Similarly, we sometimes need to reformat the data sent back to us. Each domain service also has a Response function which acts to reformat the response into the model we expect on the front end
 
@@ -100,7 +100,7 @@ Typically the Response function is passed a parameter into a mapping function
         });
      };
 
-## Request Patterns 
+# Request Patterns 
 
 The functionality of the front end requires variation in request types
 
@@ -121,3 +121,35 @@ Send parameter as part of url to get a specific entity or list of entities
         var url = $rootScope.restApiUrl + "/locationHierarchies/" + uuid;
         return $http.get(url, headers);
     };
+
+### Variable list
+
+Sometimes we want to send a list of variables of undetermined length. We have two approaches for this 
+
+When searching for an entity, you can specify any number of fields to restrict the search. In the first approach, we concatenate the key value pairs into the url 
+
+    vm.searchByFields = function(){
+        if (vm.currentSearch == null){
+            return;
+        }
+        var tmp = "";
+        Object.keys(vm.currentSearch).forEach(function(key){
+            if (vm.currentSearch[key] != null){
+                tmp = tmp.concat(key + "=" + vm.currentSearch[key] + "&");
+            }
+        });
+        tmp = tmp.substring(0, tmp.length-1);
+
+        vm.queryResult.entityType = vm.entityType;
+
+        switch(vm.entityType){
+            case null:
+                break;
+            case 'location':
+                LocationService.getBySearch(tmp)
+                    .then(function(response){
+                        vm.queryResult.data = response;
+                        vm.queryResult.displayCollection = [].concat(response);
+                    }, errorHandler);
+                break;
+
