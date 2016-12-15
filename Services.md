@@ -72,7 +72,7 @@ Which is then used by a separate function to send the request
 
 ## Receiving data 
 
-Similarly, we sometimes need to reformat the data the is sent back to us. Each domain service also has a Response class which acts to reformat the response into the model we expect on the front end
+Similarly, we sometimes need to reformat the data sent back to us. Each domain service also has a Response function which acts to reformat the response into the model we expect on the front end
 
     // visit/service.js
     function Response(entity) {
@@ -84,3 +84,18 @@ Similarly, we sometimes need to reformat the data the is sent back to us. Each d
             collectionDateTime : entity.collectionDateTime
         };
      }
+
+Typically the Response function is passed a parameter into a mapping function 
+
+    service.getByExtId = function(urlBase, responseClass, extId) {
+        var url = $rootScope.restApiUrl + urlBase + '/external/' + extId;
+        var responsePromise = $http.get(url, service.getHeaders());
+        return $q(function(resolve, reject) {
+            responsePromise.then(
+                function(response) {
+                    var entities = response.data.content.map(responseClass);
+                    resolve(entities);
+                }
+            );
+        });
+     };
