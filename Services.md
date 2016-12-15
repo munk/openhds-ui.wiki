@@ -6,7 +6,7 @@ There are two types of services
   - visit/
     - service.js
 
-A service that is specific to a particular entity type. Often times these functions act to specify the domain before passing it along the entity service
+A service that is specific to a particular entity type. These functions often act to specify the domain before passing it along the entity service
 
     service.getVisitByExtId = function(extId) {
         return EntityService.getByExtId(urlBase, Response, extId);
