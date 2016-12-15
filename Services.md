@@ -69,3 +69,18 @@ Which is then used by a separate function to send the request
         var request = requestClass(model);
         return $http.post(url, request, service.getHeaders());
     };
+
+## Receiving data 
+
+Similarly, we sometimes need to reformat the data the is sent back to us. Each domain service also has a Response class which acts to reformat the response into the model we expect on the front end
+
+    // visit/service.js
+    function Response(entity) {
+        return {
+            uuid: entity.uuid,
+            extId: entity.extId,
+            location: entity.location,
+            visitDate: entity.visitDate,
+            collectionDateTime : entity.collectionDateTime
+        };
+     }
