@@ -64,9 +64,9 @@ Each domain service contains a Request function that changes the entity into the
 
 Which is then used by a separate function to send the request
 
-    service.submit = function (urlBase, <b>requestClass</b>, model) {
+    service.submit = function (urlBase, requestClass, model) {
         var url = $rootScope.restApiUrl + urlBase;
-        var request = **requestClass**(model);
+        var request = requestClass(model);
         return $http.post(url, request, service.getHeaders());
     };
 
@@ -99,3 +99,25 @@ Typically the Response function is passed a parameter into a mapping function
             );
         });
      };
+
+# Request Patterns 
+
+The functionality of the front end requires variation in request types
+
+## Basic Endpoint
+
+Only the url is required
+
+    service.getHierarchies = function() {
+        var url = $rootScope.restApiUrl + "/locationHierarchies/bulk.json";
+        return $http.get(url, headers);
+    };
+
+## Get By Identifier 
+
+Send parameter as part of url to get a specific entity or list of entities 
+
+    service.getHierarchy = function(uuid) {
+        var url = $rootScope.restApiUrl + "/locationHierarchies/" + uuid;
+        return $http.get(url, headers);
+    };
