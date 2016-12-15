@@ -152,4 +152,46 @@ When searching for an entity, you can specify any number of fields to restrict t
                         vm.queryResult.displayCollection = [].concat(response);
                     }, errorHandler);
                 break;
+        ....
+
+When submitting an edit to an entity, we check which fields have changed and only send those to the server for updating. Our second approach uses a PUT requests to send the variable list as an object to the back end
+
+    service.submitEdited = function (urlBase, model) {
+        var url = $rootScope.restApiUrl + urlBase + "/submitEdited/" + model.uuid;
+        var request = model;
+        return $http.put(url, request, service.getHeaders())
+            .then(function(response){
+                console.log(response.status);
+            });
+    };
+
+The back end treats the received object as a map to update the fields 
+
+    @RequestMapping(value = "/submitEdited/{id}", method = RequestMethod.PUT)
+    public ResponseEntity editLocation(@PathVariable String id, @RequestBody Map<String,String> locationStub) {
+
+        Location loc = locationService.findOne(id);
+        if(loc == null){
+            return new ResponseEntity(HttpStatus.NOT_FOUND);
+        }
+
+        if(locationStub.containsKey("name")){
+            loc.setName(locationStub.get("name"));
+        }
+
+        if(locationStub.containsKey("type")){
+            loc.setType(locationStub.get("type"));
+        }
+
+        if(locationStub.containsKey("status")){
+            loc.setEntityStatus(locationStub.get("status"));
+        }
+
+        locationService.recordLocation(loc, loc.getLocationHierarchy().getUuid(),
+                                         loc.getCollectedBy().getFieldWorkerId());
+
+
+        return new ResponseEntity(HttpStatus.CREATED);
+    }
+
 
