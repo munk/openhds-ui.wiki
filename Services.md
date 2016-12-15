@@ -126,6 +126,7 @@ Send parameter as part of url to get a specific entity or list of entities
 
 Sometimes we want to send a list of variables of undetermined length. We have two approaches for this 
 
+1
 When searching for an entity, you can specify any number of fields to restrict the search. In the first approach, we concatenate the key value pairs into the url 
 
     vm.searchByFields = function(){
@@ -154,6 +155,18 @@ When searching for an entity, you can specify any number of fields to restrict t
                 break;
         ....
 
+The back end then parses the url into a map to find the collection of entities which match the criteria
+
+    @RequestMapping(value = "/search", method = RequestMethod.GET)
+    public List<Location> search(@RequestParam Map<String, String> fields) {
+        List<QueryValue> collect = fields.entrySet().stream().map(f -> new QueryValue(f.getKey(),
+                                                      f.getValue())).collect(Collectors.toList());
+        QueryValue[] queryFields = {};
+        queryFields = collect.toArray(queryFields);
+        return locationService.findByMultipleValues(new Sort("name"), queryFields).toList();
+    }
+
+2
 When submitting an edit to an entity, we check which fields have changed and only send those to the server for updating. Our second approach uses a PUT requests to send the variable list as an object to the back end
 
     service.submitEdited = function (urlBase, model) {
