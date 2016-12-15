@@ -104,7 +104,7 @@ Typically the Response function is passed a parameter into a mapping function
 
 The functionality of the front end requires variation in request types
 
-### Basic Endpoint
+### Basic endpoint
 
 Only the url is required
 
@@ -113,7 +113,7 @@ Only the url is required
         return $http.get(url, headers);
     };
 
-### Get By Identifier 
+### Get by identifier 
 
 Send parameter as part of url to get a specific entity or list of entities 
 
@@ -126,7 +126,7 @@ Send parameter as part of url to get a specific entity or list of entities
 
 Sometimes we want to send a list of variables of undetermined length. We have two approaches for this 
 
-1
+
 When searching for an entity, you can specify any number of fields to restrict the search. In the first approach, we concatenate the key value pairs into the url 
 
     vm.searchByFields = function(){
@@ -166,8 +166,8 @@ The back end then parses the url into a map to find the collection of entities w
         return locationService.findByMultipleValues(new Sort("name"), queryFields).toList();
     }
 
-2
-When submitting an edit to an entity, we check which fields have changed and only send those to the server for updating. Our second approach uses a PUT requests to send the variable list as an object to the back end
+
+Alternatively, when submitting an edit to an entity, we check which fields have changed and only send those to the server for updating. Our second approach uses a PUT requests to send the variable list as an object to the back end
 
     service.submitEdited = function (urlBase, model) {
         var url = $rootScope.restApiUrl + urlBase + "/submitEdited/" + model.uuid;
@@ -182,28 +182,21 @@ The back end treats the received object as a map to update the fields
 
     @RequestMapping(value = "/submitEdited/{id}", method = RequestMethod.PUT)
     public ResponseEntity editLocation(@PathVariable String id, @RequestBody Map<String,String> locationStub) {
-
         Location loc = locationService.findOne(id);
         if(loc == null){
             return new ResponseEntity(HttpStatus.NOT_FOUND);
         }
-
         if(locationStub.containsKey("name")){
             loc.setName(locationStub.get("name"));
         }
-
         if(locationStub.containsKey("type")){
             loc.setType(locationStub.get("type"));
         }
-
         if(locationStub.containsKey("status")){
             loc.setEntityStatus(locationStub.get("status"));
         }
-
         locationService.recordLocation(loc, loc.getLocationHierarchy().getUuid(),
                                          loc.getCollectedBy().getFieldWorkerId());
-
-
         return new ResponseEntity(HttpStatus.CREATED);
     }
 
