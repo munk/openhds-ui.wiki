@@ -1,6 +1,6 @@
-OpenHDS is an Angular 1.5 application that utilizes an existing REST service. It takes advantage of Twitter's Bootstrap library for style and many components.
+OpenHDS-UI is an Angular 1.5 application that provides a user interface for entering and editing demographic data. This application utilizes the REST services of a Spring 4 application that maintains a consistent record of demographic events (https://github.com/benjamin-heasly/openhds-rest/blob/master/src/main/resources/documentation/the-openhds-overview.md) . 
 
-The application is delivered using a simple Express.js application to serve local files.
+The application is delivered using a simple Express.js application to serve local files. It also takes advantage of Twitter's Bootstrap library for style and many other components.
 
 Dependencies are managed via NPM.
 
