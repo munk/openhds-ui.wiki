@@ -17,6 +17,8 @@ These functions can communicate with the server directly
 
 Or serve to specify the domain before passing the request along to an entity service
 
+     var urlBase = "/visits";
+
      service.getVisitByExtId = function(extId) {
          return EntityService.getByExtId(urlBase, Response, extId);
      };
