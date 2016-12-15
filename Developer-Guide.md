@@ -10,7 +10,21 @@ For an overview of openhds concepts, see [the OpenHDS Overview](https://github.c
 
 The entry point for the OpenHDS-UI application is app/index.js. This defines the routes and other configuration. In particular, it handles the CORS configuration that allows us to talk to OpenHDS-REST without an intermediate backend controller.
 
-### Layout of important files
+### Layout of important modules
+
+- baseline
+  - controller/baseline.js
+  - view
+    - baseline.html
+    - baselineInit.html
+    - individualBaseline.html
+    - locationBaseline.html
+    - locationHierarchySelectPartial.html
+    - relationshipBaseline.html
+    - socialGroupBaseline.html
+- update
+- audit
+- domain
 
 ### components.js
 
