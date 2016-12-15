@@ -34,7 +34,31 @@ The entry point for the OpenHDS-UI application is app/index.js. This defines the
     - **events.html**  _Event selection view. Allows selection of individuals and displays recently created visits and events._
     - **updateInit.html**  _Visit initialization page. Allows selection of location hierarchy, location, visit date, and fieldworker._ 
 - audit
+  - **controller/audit.js**  _This file controls the logic for the audit rounds._
+  - view
+    - audit.html  _Top level audit view. It includes the other audit views._              
+    - search.html  _Search control. It includes other search views._
+    - searchByHierarchy.html  _Search by location hierarchy view._
+    - auditDisplayTable.html  _Table to display search results_
+    - searchByFieldWorker.html  _Search by fieldworker view._
 - domain
+  - death                
+  - inMigration          
+  - locationHierarchy    
+  - pregnancyObservation 
+  - relationship         
+  - visit
+  - entity               
+  - individual           
+  - membership           
+  - pregnancyOutcome     
+  - residency            
+  - visitEvent
+  - fieldworker          
+  - location             
+  - outMigration         
+  - pregnancyResult      
+  - socialGroup
 
 ### components.js
 
