@@ -6,8 +6,15 @@ There are two types of services
   - visit/
     - service.js
 
-A service that is specific to a particular entity type. These functions often act to specify the domain before passing it along the entity service
+A service that is specific to a particular entity type. 
 
+These functions can communicate with the server directly
+    service.getHierarchy = function(uuid) {
+        var url = $rootScope.restApiUrl + "/locationHierarchies/" + uuid;
+        return $http.get(url, headers);
+    };
+
+Or serve to specify the domain before passing the request along to an entity service
     service.getVisitByExtId = function(extId) {
         return EntityService.getByExtId(urlBase, Response, extId);
     };
