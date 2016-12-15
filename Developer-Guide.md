@@ -95,6 +95,28 @@ This module contains domain specific services and the views specific to them. Ea
 
 Services are responsible for providing request and response object constructors for EntityService. Entity service will use this to correctly serialize a request and response to and from the backend as appropriate.
 
+The following is a comprehensive list of domain types:
+
+- Entities
+  - fieldworker
+  - individual
+  - location
+  - locationHierarchy
+  - social group
+- Relations
+  - membership: individual -> social group
+  - relationship: individual -> individual
+  - residency: individual -> location
+- Updates
+  - visit: a set of updates at a location
+- Update events
+  - death
+  - inMigration
+  - outMigration
+  - pregnancyObservation
+  - pregnancyOutcome
+  - pregnancyResult
+
 # Making a change
 
 The most common change will be updating a view or adding a new service call to openhds-rest. 
