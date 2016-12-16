@@ -176,6 +176,22 @@ Don't forget to include any new javascript files in app/index.html!
 
 ### Updating validation rules
 
+One of the most common per project updates will be validating external IDs. This is done on both the frontend and backend.
+
+If you want to require that an ID matches some rule, you will need to update validation.js on the frontend. The function in that module might use some regular expression or other computation to determine if an ID is valid and prevent forms from accepting it.
+
+But we also accept advice from the backend about what external IDs to use, to help prevent duplicates. To create a new rule set, you will need to implement a new class matching the [interface described here](https://github.com/benjamin-heasly/openhds-rest/blob/7104246aa03cdf4201cf82837b776e62e80575ac/src/main/java/org/openhds/domain/util/ExtIdGenerator.java), and make it a Spring Bean. 
+
+This interface provides two methods:
+    
+    
+    String suggestNextId(Map<String, Object> data)
+    boolean validateExtId(String extId, Map<String, Object> data)
+
+We first call `suggestNextId` to populate the appropriate text input and then use validateExtId to verify that any changes made are appropriate. 
+
+Once you've created an implementation of this interface, you will need to modify the frontend services that call it to submit the appropriate data blob for you to make a decision about what ID to return or to decide if one is valid. You will also need to update the spring context to prefer this bean as appropriate.
+
 # Testing
 
 Unit tests are located under `/test`. In general, they are driven from the controller layer, but some services have tests as well. They are run with `Karma` using the `Jasmine` framework. The coverage threshold is 80%. If test coverage falls below that, the build will fail.
